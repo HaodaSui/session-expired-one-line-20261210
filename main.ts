@@ -5,8 +5,12 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE =
-  "Your session has expired. Please log in again — your work is gone, autosave never happened, and this login screen is the only thing that never leaves you.";
+// The line has two beats: the flat system notice, then the sting. Keeping
+// them as separate constants makes each half easy to proofread on its own.
+const NOTICE = "Your session has expired. Please log in again";
+const STING =
+  "your work is gone, autosave never happened, and this login screen is the only thing that never leaves you.";
+const LINE = `${NOTICE} — ${STING}`;
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
